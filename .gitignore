@@ -1,0 +1,8 @@
+node_modules/
+dist/
+build/
+results/quick/
+*.log
+.DS_Store
+__pycache__/
+*.pyc

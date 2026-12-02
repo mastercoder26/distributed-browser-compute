@@ -1,0 +1,18 @@
+{
+  "targets": {
+    "release": {
+      "outFile": "build/kernels.wasm",
+      "textFile": "build/kernels.wat",
+      "optimizeLevel": 3,
+      "shrinkLevel": 0,
+      "converge": true,
+      "noAssert": true
+    }
+  },
+  "options": {
+    "runtime": "stub",
+    "exportRuntime": false,
+    "initialMemory": 1,
+    "enable": ["simd"]
+  }
+}

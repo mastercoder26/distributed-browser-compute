@@ -1,0 +1,32 @@
+{
+  "name": "distributed-browser-compute",
+  "version": "0.1.0",
+  "description": "Distributed computing across real Chromium peers over WebRTC DataChannels with Web Worker pools running WASM kernels.",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build:wasm": "asc assembly/kernels.ts --target release",
+    "build:browser": "tsx scripts/build-browser.ts",
+    "build": "npm run build:wasm && npm run build:browser",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run build && vitest run",
+    "test:unit": "vitest run tests/unit",
+    "bench": "npm run build && tsx bench/run-all.ts",
+    "bench:quick": "npm run build && tsx bench/run-all.ts --quick",
+    "render": "/tmp/projects1-venv/bin/python scripts/render_dashboard.py"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "@types/ws": "8.18.2",
+    "assemblyscript": "0.28.21",
+    "esbuild": "0.28.2",
+    "playwright": "1.61.1",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2",
+    "ws": "8.23.1"
+  }
+}
